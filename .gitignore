@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+
+# Build artifacts
+build/
+dist/
+release/
+flatpak_build/
+flatpak_repo/
+
+# Temp files
+*.log
+*.tmp
+*.spec
+
+# Large binaries
+*.zip
+*.exe
+*.pkg
+*.flatpak
+*.7z

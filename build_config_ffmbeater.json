@@ -1,0 +1,65 @@
+{
+  "project_name": "FFMBeater",
+  "project_dir": "../ffmbeater",
+  "main_script": "qt_app.py",
+  
+  "build_options": {
+    "onefile": false,
+    "windowed": true,
+    "console": false
+  },
+  
+  "dependencies": [
+    "pandas",
+    "openpyxl",
+    "PySide6"
+  ],
+  
+  "hidden_imports": [
+    "PySide6.QtWidgets",
+    "PySide6.QtCore",
+    "PySide6.QtGui",
+    "pyqtdarktheme_fork"
+  ],
+  "hidden_imports_nuitka": [
+    "PySide6.QtWidgets",
+    "PySide6.QtCore",
+    "PySide6.QtGui",
+    "pyqtdarktheme_fork"
+  ],
+  
+  "exclude_modules": [
+    "tkinter",
+    "test",
+    "unittest"
+  ],
+  
+  "data_files": [
+    "ffm_beater_core.py",
+    "assets/qdarktheme_resources/stylesheets;qdarktheme_resources/stylesheets",
+    "assets/qdarktheme_resources/svg;qdarktheme_resources/svg",
+    "assets/PySide6_plugins/platforms;PySide6/platforms",
+    "assets/PySide6_plugins/imageformats;PySide6/imageformats"
+  ],
+  
+  "nuitka_plugins": [
+    "gi"
+  ],
+  
+  "platforms": {
+    "windows": {
+      "enabled": true,
+      "output_name": "FFMBeater.exe"
+    },
+    "linux": {
+      "enabled": false
+    },
+    "macos": {
+      "enabled": false
+    }
+  },
+  "wine": {
+    "python_path": "C:\\Python311\\python.exe",
+    "mingw_path": "C:\\mingw64"
+  }
+}

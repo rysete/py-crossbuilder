@@ -1,0 +1,45 @@
+{
+  "project_name": "DTIProcessor",
+  "project_dir": "../ffmbeater/canivete-voador/dti_standalone_gui",
+  "main_script": "dti_processor_qt.py",
+  
+  "build_options": {
+    "onefile": true,
+    "windowed": false,
+    "console": true
+  },
+  
+  "dependencies": [
+    "pandas",
+    "openpyxl"
+  ],
+  
+  "hidden_imports": [],
+  "hidden_imports_nuitka": [],
+  
+  "exclude_modules": [
+    "test",
+    "unittest"
+  ],
+  
+  "data_files": [
+    "dti_exemplo_div.xlsx"
+  ],
+  
+  "platforms": {
+    "windows": {
+      "enabled": true,
+      "output_name": "DTIProcessor.exe"
+    },
+    "linux": {
+      "enabled": true,
+      "output_name": "DTIProcessor"
+    },
+    "macos": {
+      "enabled": false
+    }
+  },
+  "wine": {
+    "python_path": "C:\\Python311\\python.exe"
+  }
+}
