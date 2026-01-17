@@ -11,6 +11,11 @@ import subprocess
 import shutil
 from pathlib import Path
 
+# Force UTF-8 stdout for Windows CI
+if sys.platform == 'win32':
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+
 class CrossBuilder:
     def __init__(self, config_file="build_config.json"):
         self.config_file = config_file
