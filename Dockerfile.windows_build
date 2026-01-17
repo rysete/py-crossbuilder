@@ -1,0 +1,66 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN dpkg --add-architecture i386
+RUN apt-get update && apt-get upgrade -y && \
+    apt-get install -y --no-install-recommends \
+    wget \
+    gnupg \
+    software-properties-common \
+    xvfb \
+    p7zip-full \
+    python3 \
+    python3-pip \
+    python3-venv \
+    git \
+    curl \
+    wine \
+    winetricks \
+    cabextract && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+# Force clean and initialize the Wine prefix as 64-bit
+ENV WINEPREFIX=/root/.wine64
+ENV WINEARCH=win64
+RUN rm -rf /root/.wine* && \
+    WINEPREFIX=/root/.wine64 WINEARCH=win64 wine wineboot --init
+# Install common dependencies needed by Windows applications/installers
+RUN xvfb-run winetricks -q corefonts || true && \
+    (wget -q https://aka.ms/vs/16/release/vc_redist.x64.exe -O /tmp/vc_redist.x64.exe && \
+     xvfb-run wine /tmp/vc_redist.x64.exe /install /quiet /norestart || true) && \
+    rm -f /tmp/vc_redist.*.exe
+
+ARG MSYS2_INSTALLER_URL="https://repo.msys2.org/distrib/msys2-x86_64-latest.sfx.exe"
+ARG MSYS2_INSTALLER_FILENAME="msys2-x86_64-latest.sfx.exe"
+
+# Download and extract MSYS2 installer
+# The .sfx.exe is a self-extracting archive that needs to be executed
+RUN mkdir -p /tmp/msys2_install && \
+    wget ${MSYS2_INSTALLER_URL} -O /tmp/msys2_install/${MSYS2_INSTALLER_FILENAME} && \
+    chmod +x /tmp/msys2_install/${MSYS2_INSTALLER_FILENAME} && \
+    cd /tmp/msys2_install && \
+    ./${MSYS2_INSTALLER_FILENAME} -y -o"${WINEPREFIX}/drive_c/" && \
+    rm -rf /tmp/msys2_install
+ENV MSYS2_PATH_CONV_EXCL="/usr/bin:/bin"
+ENV PATH="${WINEPREFIX}/drive_c/msys64/usr/bin:${PATH}"
+RUN echo "=== Atualizando MSYS2 ===" && \
+    wine cmd.exe /C "C:\\msys64\\usr\\bin\\bash.exe -lc 'pacman --noconfirm --needed -Syuu --verbose'" && \
+    echo "=== Instalando GTK4 ===" && \
+    wine cmd.exe /C "C:\\msys64\\usr\\bin\\bash.exe -lc 'pacman --noconfirm --needed -S mingw-w64-x86_64-gtk4 --verbose'"
+ENV PYTHON_WIN_VERSION=3.10.11
+ENV PYTHON_WIN_INSTALLER=python-${PYTHON_WIN_VERSION}-amd64.exe
+ENV PYTHON_WIN_DOWNLOAD_URL=https://www.python.org/ftp/python/${PYTHON_WIN_VERSION}/${PYTHON_WIN_INSTALLER}
+RUN wget -q ${PYTHON_WIN_DOWNLOAD_URL} -O /tmp/${PYTHON_WIN_INSTALLER} && \
+    xvfb-run wine /tmp/${PYTHON_WIN_INSTALLER} /quiet InstallAllUsers=1 PrependPath=1 && \
+    rm /tmp/${PYTHON_WIN_INSTALLER}
+ENV WINE_PYTHON_DIR="C:\\Users\\root\\AppData\\Local\\Programs\\Python\\Python310"
+ENV WINE_PYTHON_EXE="${WINE_PYTHON_DIR}\\python.exe"
+ENV PATH="${PATH}:${WINEPREFIX}/drive_c/users/root/AppData/Local/Programs/Python/Python310:${WINEPREFIX}/drive_c/users/root/AppData/Local/Programs/Python/Python310/Scripts"
+RUN xvfb-run wine ${WINE_PYTHON_EXE} -m pip install --upgrade pip && \
+    xvfb-run wine ${WINE_PYTHON_EXE} -m pip install PyGObject pandas openpyxl PyInstaller
+WORKDIR /app
+COPY py-crossbuilder /app/py-crossbuilder
+COPY canivete-voador /app/canivete-voador
+WORKDIR /app/py-crossbuilder
+CMD ["xvfb-run", "wine", "${WINE_PYTHON_EXE}", "build.py", "--config", "build_config_canivete_voador.json", "--builder", "pyinstaller"]

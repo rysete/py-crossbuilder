@@ -1,0 +1,51 @@
+{
+  "project_name": "EscalaGoogleCalendar",
+  "project_dir": "../escala-google-calendar",
+  "main_script": "escala_gui_qt.py",
+  
+  "build_options": {
+    "onefile": true,
+    "windowed": true,
+    "console": false
+  },
+  
+  "dependencies": [
+    "pandas",
+    "openpyxl",
+    "PyQt6"
+  ],
+  
+  "hidden_imports": [
+    "PyQt6.QtCore",
+    "PyQt6.QtGui",
+    "PyQt6.QtWidgets"
+  ],
+  "hidden_imports_nuitka": [],
+  
+  "exclude_modules": [
+    "test",
+    "unittest"
+  ],
+  
+  "data_files": [
+    "config_escala.json",
+    "ESCALA CCT CAMPINAS IMPORTAÇÃO - NOVEMBRO 2025.xlsx"
+  ],
+  
+  "platforms": {
+    "windows": {
+      "enabled": true,
+      "output_name": "EscalaGoogleCalendar.exe"
+    },
+    "linux": {
+      "enabled": true,
+      "output_name": "EscalaGoogleCalendar"
+    },
+    "macos": {
+      "enabled": false
+    }
+  },
+  "wine": {
+    "python_path": "C:\\Python311\\python.exe"
+  }
+}

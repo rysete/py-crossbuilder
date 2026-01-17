@@ -1,0 +1,44 @@
+{
+  "project_name": "PFXCracker",
+  "project_dir": "../pfx-cracker",
+  "main_script": "pfx_cracker.py",
+  
+  "build_options": {
+    "onefile": true,
+    "windowed": false,
+    "console": true
+  },
+  
+  "dependencies": [
+    "cryptography>=42.0.0"
+  ],
+  
+  "hidden_imports": [],
+  "hidden_imports_nuitka": [],
+  
+  "exclude_modules": [
+    "test",
+    "unittest"
+  ],
+  
+  "data_files": [
+    "wordlists"
+  ],
+  
+  "platforms": {
+    "windows": {
+      "enabled": true,
+      "output_name": "PFXCracker.exe"
+    },
+    "linux": {
+      "enabled": true,
+      "output_name": "PFXCracker"
+    },
+    "macos": {
+      "enabled": false
+    }
+  },
+  "wine": {
+    "python_path": "C:\\Python311\\python.exe"
+  }
+}

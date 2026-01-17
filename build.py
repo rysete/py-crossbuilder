@@ -39,7 +39,7 @@ class CrossBuilder:
                     if default is not None:
                         return default
                     if required:
-                        print(f"❌ Erro na configuração: Chave aninhada '{" -> ".join(key)}' está faltando em {self.config_file}")
+                        print(f"❌ Erro na configuração: Chave aninhada '{' -> '.join(key)}' está faltando em {self.config_file}")
                     return None
             return current_level
         else:
@@ -116,41 +116,6 @@ class CrossBuilder:
         else:
             print("✅ Ambiente virtual já existe.")
         return True
-        """Helper to run a shell command, capture output, and report errors."""
-        print(f"   Running: {' '.join(cmd)}")
-        try:
-            result = subprocess.run(
-                cmd,
-                cwd=cwd if cwd else self.builder_dir,
-                capture_output=True,
-                text=True,
-                check=False # Don't raise CalledProcessError automatically
-            )
-            if result.returncode != 0:
-                print(f"❌ {error_message} (Exit Code: {result.returncode})")
-                if result.stdout:
-                    print("--- Stdout ---")
-                    print(result.stdout)
-                if result.stderr:
-                    print("--- Stderr ---")
-                    print(result.stderr)
-                return False
-            
-            # Optional: print stdout/stderr for success if verbose or if there's any output
-            if result.stdout:
-                print("--- Stdout ---")
-                print(result.stdout)
-            if result.stderr:
-                print("--- Stderr ---")
-                print(result.stderr)
-
-            return True
-        except FileNotFoundError:
-            print(f"❌ Erro: Comando '{cmd[0]}' não encontrado. Verifique se está instalado e no PATH.")
-            return False
-        except Exception as e:
-            print(f"❌ Erro inesperado ao executar comando: {e}")
-            return False
 
     def _run_command(self, cmd, cwd=None, error_message="Comando falhou"):
         """Helper to run a shell command, capture output, and report errors."""
@@ -228,7 +193,8 @@ class CrossBuilder:
         cmd = [
             str(self.venv_python), "-m", "PyInstaller",
             "--clean",
-            "--noconfirm"
+            "--noconfirm",
+            "--noupx" 
         ]
         
         # Opções básicas
@@ -347,7 +313,7 @@ class CrossBuilder:
         # Exclude modules
         for exc in self._get_config_value('exclude_modules', default=[]):
             cmd.append(f"--nofollow-import-to={exc}") # Nuitka's equivalent
-            
+        
         # Data files for Nuitka
         for data in self._get_config_value('data_files', default=[]):
             data_path = self.project_dir / data
@@ -510,7 +476,8 @@ class CrossBuilder:
         cmd = [
             "xvfb-run", "wine", wine_python_path, "-m", "PyInstaller",
             "--clean",
-            "--noconfirm"
+            "--noconfirm",
+            "--noupx"
         ]
 
         # Opções básicas
@@ -699,7 +666,7 @@ class CrossBuilder:
                 return False
         elif target_platform == 'current':
             if current_os_platform and current_os_platform in platforms_config:
-                 platforms_to_iterate = {current_os_platform: platforms_config[current_os_platform]}
+                platforms_to_iterate = {current_os_platform: platforms_config[current_os_platform]}
             else:
                 print(f"❌ Plataforma atual '{current_os_platform}' não está habilitada ou definida no arquivo de configuração.")
                 return False

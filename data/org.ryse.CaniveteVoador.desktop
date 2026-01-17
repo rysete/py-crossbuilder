@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Canivete Voador
+Exec=canivete-voador
+Icon=org.ryse.CaniveteVoador
+Type=Application
+Terminal=false
+Categories=Utility;

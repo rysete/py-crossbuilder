@@ -1,0 +1,45 @@
+{
+  "project_name": "Pjoto",
+  "project_dir": "../pjoto",
+  "main_script": "consultar_cnpjs.py",
+  
+  "build_options": {
+    "onefile": true,
+    "windowed": false,
+    "console": true
+  },
+  
+  "dependencies": [
+    "pandas",
+    "openpyxl"
+  ],
+  
+  "hidden_imports": [],
+  "hidden_imports_nuitka": [],
+  
+  "exclude_modules": [
+    "test",
+    "unittest"
+  ],
+  
+  "data_files": [
+    "LEVANTAMENTO DE HOUSES.xlsx"
+  ],
+  
+  "platforms": {
+    "windows": {
+      "enabled": true,
+      "output_name": "Pjoto.exe"
+    },
+    "linux": {
+      "enabled": true,
+      "output_name": "Pjoto"
+    },
+    "macos": {
+      "enabled": false
+    }
+  },
+  "wine": {
+    "python_path": "C:\\Python311\\python.exe"
+  }
+}

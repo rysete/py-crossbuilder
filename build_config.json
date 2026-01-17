@@ -1,0 +1,72 @@
+{
+  "project_name": "CaniveteVoador",
+  "project_dir": "../canivete-voador",
+  "main_script": "app.py",
+  "icon": "",
+  "version": "1.0.0",
+  "author": "Ryse",
+  "description": "Ferramenta para manipulação de planilhas.",
+  
+  "build_options": {
+    "onefile": true,
+    "windowed": true,
+    "console": false
+  },
+  
+  "dependencies": [
+    "pandas",
+    "openpyxl",
+    "PyGObject"
+  ],
+  
+  "hidden_imports": [
+    "gi.repository.Gtk",
+    "gi.repository.Gdk",
+    "gi.repository.GLib",
+    "gi.repository.GObject",
+    "gi.repository.Adw",
+    "gi.repository.Pango",
+    "gi.repository.Gio",
+    "gi.repository.cairo"
+  ],
+  
+  "hidden_imports_nuitka": [
+    "gi.repository.Gtk",
+    "gi.repository.Gdk",
+    "gi.repository.GLib",
+    "gi.repository.GObject",
+    "gi.repository.Adw",
+    "gi.repository.Pango",
+    "gi.repository.Gio"
+  ],
+  
+  "analysis_paths": [
+    "backend"
+  ],
+  
+  "data_files": [
+    "dti_base.xlsx"
+  ],
+  
+  "exclude_modules": [
+    "tkinter",
+    "test",
+    "unittest"
+  ],
+  
+  "platforms": {
+    "windows": {
+      "enabled": true,
+      "output_name": "CaniveteVoador.exe"
+    },
+    "linux": {
+      "enabled": false,
+      "output_name": "CaniveteVoador"
+    },
+    "macos": {
+      "enabled": false,
+      "output_name": "CaniveteVoador.app"
+    }
+  }
+}
+

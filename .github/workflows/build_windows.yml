@@ -1,0 +1,65 @@
+name: Build Windows GTK App
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_config:
+        description: 'Path to build_config.json'
+        required: true
+        default: 'build_config.json'
+      extra_repos:
+        description: 'Newlines separated list of extra repositories to checkout (owner/repo)'
+        required: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout py-crossbuilder
+        uses: actions/checkout@v4
+        with:
+          path: py-crossbuilder
+
+      - name: Checkout Extra Repos
+        if: inputs.extra_repos != ''
+        run: |
+          # Checkout extra repositories to sibling directories of py-crossbuilder
+          # Note: This uses standard HTTPS clone. For private repos, user might need to setup PAT.
+          for repo in $(echo "${{ inputs.extra_repos }}" | tr ',' '\n'); do
+             repo=$(echo $repo | xargs) # Trim whitespace
+             if [ -n "$repo" ]; then
+                echo "Checking out $repo..."
+                repo_name=$(basename $repo)
+                git clone https://github.com/$repo.git $repo_name
+             fi
+          done
+        
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and Cache Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./py-crossbuilder
+          file: ./py-crossbuilder/Dockerfile
+          push: false
+          load: true
+          tags: py-crossbuilder:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Run Build
+        run: |
+          # Map the entire workspace to /app
+          # Switch to py-crossbuilder directory
+          # Execute build.py using Wine Python
+          docker run --rm \
+            -v ${{ github.workspace }}:/app \
+            py-crossbuilder:latest \
+            /bin/bash -c "cd /app/py-crossbuilder && xvfb-run -a wine \"\$WINE_PYTHON_EXE\" build.py --config ${{ inputs.project_config }} --builder pyinstaller"
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: py-crossbuilder/release/windows/

@@ -1,0 +1,49 @@
+{
+  "project_name": "DTIGUI",
+  "project_dir": "../dti_gui",
+  "main_script": "main.py",
+  "icon": "dti_gui.svg",
+  
+  "build_options": {
+    "onefile": true,
+    "windowed": true,
+    "console": false
+  },
+  
+  "dependencies": [
+    "pandas",
+    "openpyxl",
+    "ttkbootstrap",
+    "Pillow"
+  ],
+  
+  "hidden_imports": [],
+  "hidden_imports_nuitka": [],
+  
+  "exclude_modules": [
+    "test",
+    "unittest"
+  ],
+  
+  "data_files": [
+    "dti_exemplo_div.xlsx",
+    "dti_gui.svg"
+  ],
+  
+  "platforms": {
+    "windows": {
+      "enabled": true,
+      "output_name": "DTIGUI.exe"
+    },
+    "linux": {
+      "enabled": true,
+      "output_name": "DTIGUI"
+    },
+    "macos": {
+      "enabled": false
+    }
+  },
+  "wine": {
+    "python_path": "C:\\Python311\\python.exe"
+  }
+}
