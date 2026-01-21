@@ -1,43 +1,50 @@
 {
   "project_name": "DTIGUI",
-  "project_dir": "../dti_gui",
-  "main_script": "main.py",
-  "icon": "dti_gui.svg",
-  
+  "project_dir": "../canivete-voador/dti_standalone_gui",
+  "main_script": "dti_processor_qt.py",
+  "flatpak_manifest": "org.ryse.DTIProcessor.yml",
+  "icon": "icone.ico",
   "build_options": {
-    "onefile": true,
+    "onefile": false,
     "windowed": true,
     "console": false
   },
-  
+  "custom_pyinstaller_args": [
+    "--collect-all",
+    "PySide6"
+  ],
   "dependencies": [
     "pandas",
     "openpyxl",
-    "ttkbootstrap",
-    "Pillow"
+    "PySide6",
+    "pyqtdarktheme",
+    "numpy<2.0.0"
   ],
-  
-  "hidden_imports": [],
+  "hidden_imports": [
+    "PySide6.QtWidgets",
+    "PySide6.QtCore",
+    "PySide6.QtGui",
+    "pyqtdarktheme"
+  ],
   "hidden_imports_nuitka": [],
-  
   "exclude_modules": [
+    "tkinter",
     "test",
     "unittest"
   ],
-  
   "data_files": [
-    "dti_exemplo_div.xlsx",
-    "dti_gui.svg"
+    "dti_base.xlsx",
+    "icone.svg"
   ],
-  
   "platforms": {
     "windows": {
       "enabled": true,
-      "output_name": "DTIGUI.exe"
+      "output_name": "DTIProcessor.exe"
     },
     "linux": {
       "enabled": true,
-      "output_name": "DTIGUI"
+      "output_name": "DTIProcessor",
+      "packaging": "flatpak"
     },
     "macos": {
       "enabled": false

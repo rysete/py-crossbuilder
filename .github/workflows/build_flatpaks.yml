@@ -1,0 +1,60 @@
+name: Build Flatpaks
+
+on:
+  push:
+    branches: [ "main", "test" ]
+  workflow_dispatch:
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-latest
+    container:
+      image: bilelmoussaoui/flatpak-github-actions:kde-6.6
+      options: --privileged
+
+    steps:
+    - name: Checkout PyCrossBuilder
+      uses: actions/checkout@v4
+      with:
+        path: py-crossbuilder
+
+    - name: Checkout Canivete Voador (DTI)
+      uses: actions/checkout@v4
+      with:
+        repository: ryse/canivete-voador
+        path: canivete-voador
+
+    - name: Checkout FFMBeater
+      uses: actions/checkout@v4
+      with:
+        repository: ryse/ffmbeater
+        path: ffmbeater
+
+    - name: Setup Dependencies
+      run: |
+        dnf install -y git python3 python3-pip
+        pip3 install pyyaml
+
+    - name: Build DTI Processor Flatpak
+      working-directory: py-crossbuilder
+      run: |
+        # Use simple shell commands or call build.py if dependencies are met
+        # Calling build.py simplifies logic as it handles manifest reading/exporting
+        python3 build.py --config build_config_dti_gui.json --platform linux
+
+    - name: Build FFMBeater Flatpak
+      working-directory: py-crossbuilder
+      run: |
+        python3 build.py --config build_config_ffmbeater.json --platform linux
+
+    - name: Upload DTI Processor Flatpak
+      uses: actions/upload-artifact@v4
+      with:
+        name: DTIProcessor-Flatpak
+        path: py-crossbuilder/release/linux/*.flatpak
+
+    - name: Upload FFMBeater Flatpak
+      uses: actions/upload-artifact@v4
+      with:
+        name: FFMBeater-Flatpak
+        path: py-crossbuilder/release/linux/*.flatpak

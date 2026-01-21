@@ -1,0 +1,65 @@
+{
+    "app-id": "org.ryse.ffmbeater",
+    "runtime": "org.kde.Platform",
+    "runtime-version": "6.6",
+    "sdk": "org.kde.Sdk",
+    "command": "run_ffmbeater.sh",
+    "finish-args": [
+        "--share=ipc",
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--filesystem=host",
+        "--share=network",
+        "--device=dri"
+    ],
+    "build-options": {
+        "build-args": [
+            "--share=network"
+        ]
+    },
+    "modules": [
+        {
+            "name": "ffmbeater",
+            "buildsystem": "simple",
+            "build-commands": [
+                "pip3 install --prefix=/app --no-cache-dir --only-binary=:all: -r requirements-qt.txt",
+                "find /app -name '__pycache__' -exec rm -rf {} +",
+                "install -D -m 755 qt_app.py /app/bin/qt_app.py",
+                "install -D -m 755 run_ffmbeater.sh /app/bin/run_ffmbeater.sh",
+                "install -D -m 755 ffm_beater_core.py /app/bin/ffm_beater_core.py",
+                "mkdir -p /app/share/icons/hicolor/{256x256,128x128,64x64,scalable}/apps",
+                "rsvg-convert -w 256 -h 256 ffmbeater.svg -o /app/share/icons/hicolor/256x256/apps/org.ryse.ffmbeater.png",
+                "rsvg-convert -w 128 -h 128 ffmbeater.svg -o /app/share/icons/hicolor/128x128/apps/org.ryse.ffmbeater.png",
+                "rsvg-convert -w 64 -h 64 ffmbeater.svg -o /app/share/icons/hicolor/64x64/apps/org.ryse.ffmbeater.png",
+                "install -D ffmbeater.desktop /app/share/applications/org.ryse.ffmbeater.desktop",
+                "install -D ffmbeater.svg /app/share/icons/hicolor/scalable/apps/org.ryse.ffmbeater.svg"
+            ],
+            "sources": [
+                {
+                    "type": "file",
+                    "path": "../ffmbeater/qt_app.py"
+                },
+                {
+                    "type": "file",
+                    "path": "../ffmbeater/run_ffmbeater.sh"
+                },
+                {
+                    "type": "file",
+                    "path": "../ffmbeater/ffm_beater_core.py"
+                },
+                {
+                    "type": "file",
+                    "path": "../ffmbeater/requirements-qt.txt"
+                },
+                {
+                    "type": "file",
+                    "path": "../ffmbeater/ffmbeater.desktop"
+                },
+                {
+                    "type": "file",
+                    "path": "../ffmbeater/ffmbeater.svg"
+                }
+            ]
+        }
+    ]
+}

@@ -1,7 +1,8 @@
 {
   "project_name": "DTIProcessor",
-  "project_dir": "../dti_standalone_gui",
+  "project_dir": "../canivete-voador/dti_standalone_gui",
   "main_script": "dti_processor_qt.py",
+  "flatpak_manifest": "org.ryse.DTIProcessor.yml",
   "build_options": {
     "onefile": false,
     "windowed": false,
@@ -32,7 +33,8 @@
     },
     "linux": {
       "enabled": true,
-      "output_name": "DTIProcessor"
+      "output_name": "DTIProcessor",
+      "packaging": "flatpak"
     },
     "macos": {
       "enabled": false

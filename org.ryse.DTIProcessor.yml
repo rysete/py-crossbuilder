@@ -1,0 +1,56 @@
+app-id: org.ryse.DTIProcessor
+runtime: org.gnome.Platform
+runtime-version: '46'
+sdk: org.gnome.Sdk
+command: dti-processor
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=session-bus
+  - --filesystem=host
+  - --own-name=org.ryse.DTIProcessor
+
+modules:
+  - name: pydeps
+    buildsystem: simple
+    build-options:
+      build-args:
+        - --share=network
+    build-commands:
+      # Install dependencies from requirements-dti.txt
+      # Note: We need to ensure requirements-dti.txt is available here
+      # We copy it from source first? 
+      # Flatpak builder mounts sources.
+      - pip3 install --prefix=/app --no-cache-dir -r requirements-dti.txt
+    sources:
+      - type: file
+        path: ../canivete-voador/dti_standalone_gui/requirements-dti.txt
+
+  - name: dtiprocessor
+    buildsystem: simple
+    build-commands:
+      # Install app files
+      - install -d /app/lib/dtiprocessor
+      - cp -r ./* /app/lib/dtiprocessor/
+      # Startup script
+      - |
+        install -d /app/bin
+        cat > /app/bin/dti-processor << EOF
+        #!/bin/sh
+        export PYTHONPATH=/app/lib/dtiprocessor
+        python3 /app/lib/dtiprocessor/dti_processor_qt.py
+        EOF
+        chmod +x /app/bin/dti-processor
+      # Install dti_base.xlsx if present
+      - install -D dti_base.xlsx /app/share/data/dti_base.xlsx
+      # Install Icon
+      - install -d /app/share/icons/hicolor/scalable/apps
+      - install -D icone.svg /app/share/icons/hicolor/scalable/apps/org.ryse.DTIProcessor.svg
+      # Install Desktop File
+      - install -d /app/share/applications
+      - install -D org.ryse.DTIProcessor.desktop /app/share/applications/org.ryse.DTIProcessor.desktop
+    sources:
+      - type: dir
+        path: ../canivete-voador/dti_standalone_gui

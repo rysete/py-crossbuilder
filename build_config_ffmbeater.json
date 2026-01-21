@@ -2,38 +2,38 @@
   "project_name": "FFMBeater",
   "project_dir": "../ffmbeater",
   "main_script": "qt_app.py",
-  
+  "flatpak_manifest": "org.ryse.FFMBeater.json",
+  "icon": "ffmbeater.ico",
   "build_options": {
     "onefile": false,
     "windowed": true,
     "console": false
   },
-  
   "dependencies": [
     "pandas",
     "openpyxl",
-    "PySide6"
+    "PySide6",
+    "pyqtdarktheme",
+    "Pillow"
   ],
-  
   "hidden_imports": [
     "PySide6.QtWidgets",
     "PySide6.QtCore",
     "PySide6.QtGui",
-    "pyqtdarktheme_fork"
+    "pyqtdarktheme",
+    "qdarktheme"
   ],
   "hidden_imports_nuitka": [
     "PySide6.QtWidgets",
     "PySide6.QtCore",
     "PySide6.QtGui",
-    "pyqtdarktheme_fork"
+    "pyqtdarktheme"
   ],
-  
   "exclude_modules": [
     "tkinter",
     "test",
     "unittest"
   ],
-  
   "data_files": [
     "ffm_beater_core.py",
     "assets/qdarktheme_resources/stylesheets;qdarktheme_resources/stylesheets",
@@ -41,18 +41,18 @@
     "assets/PySide6_plugins/platforms;PySide6/platforms",
     "assets/PySide6_plugins/imageformats;PySide6/imageformats"
   ],
-  
   "nuitka_plugins": [
     "gi"
   ],
-  
   "platforms": {
     "windows": {
       "enabled": true,
       "output_name": "FFMBeater.exe"
     },
     "linux": {
-      "enabled": false
+      "enabled": true,
+      "output_name": "FFMBeater",
+      "packaging": "flatpak"
     },
     "macos": {
       "enabled": false

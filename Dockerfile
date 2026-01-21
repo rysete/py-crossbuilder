@@ -14,6 +14,7 @@ RUN wine python -m pip install \
     openpyxl \
     PySide6 \
     pyqtdarktheme \
+    qdarktheme \
     pyinstaller
 
 WORKDIR /build

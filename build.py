@@ -260,6 +260,10 @@ class CrossBuilder:
         cmd.extend(["--distpath", str(self.builder_dir / "dist")])
         cmd.extend(["--specpath", str(self.builder_dir)])
         
+        # Custom arguments
+        for arg in self._get_config_value('custom_pyinstaller_args', default=[]):
+            cmd.append(arg)
+
         # Script principal
         main_script = self.project_dir / self._get_config_value('main_script')
         cmd.append(str(main_script))
@@ -565,7 +569,9 @@ class CrossBuilder:
                 return False
             import yaml
 
-        manifest_file = self.builder_dir / "org.ryse.CaniveteVoador.yml"
+        manifest_name = self._get_config_value('flatpak_manifest', default="org.ryse.CaniveteVoador.yml")
+        manifest_file = self.builder_dir / manifest_name
+        
         if not manifest_file.exists():
             print(f"❌ Erro: Arquivo de manifesto Flatpak não encontrado: {manifest_file}")
             return False
@@ -616,15 +622,18 @@ class CrossBuilder:
 
         bundle_path = self.builder_dir / "dist" / bundle_name
         
+        # Prepare bundle command
         cmd_bundle = [
             "flatpak",
             "build-bundle",
+            "-v",  # Verbose
             str(repo_dir),
             str(bundle_path),
             app_id
         ]
         
         print(f"🔨 Comando: {' '.join(cmd_bundle)}")
+        print("⏳ Gerando arquivo .flatpak (pode demorar alguns minutos, por favor aguarde)...")
         print()
         
         if not self._run_command(cmd_bundle, cwd=str(self.builder_dir), error_message="Erro ao criar o bundle Flatpak"):
